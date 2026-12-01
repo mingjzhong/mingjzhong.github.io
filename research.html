@@ -30,8 +30,8 @@
       <div class="research-book" data-research-book>
         <div class="research-tabs" role="tablist" aria-label="Research categories" aria-orientation="vertical">
           <button class="research-tab" id="tab-collective" type="button" role="tab" aria-selected="true" aria-controls="collective" data-target="collective"><span>01</span>Collective behavior</button>
-          <button class="research-tab" id="tab-stochastic" type="button" role="tab" aria-selected="false" aria-controls="stochastic" data-target="stochastic" tabindex="-1"><span>02</span>Stochastic dynamics</button>
-          <button class="research-tab" id="tab-crime" type="button" role="tab" aria-selected="false" aria-controls="crime" data-target="crime" tabindex="-1"><span>03</span>Crime modeling</button>
+          <button class="research-tab" id="tab-crime" type="button" role="tab" aria-selected="false" aria-controls="crime" data-target="crime" tabindex="-1"><span>02</span>Crime modeling</button>
+          <button class="research-tab" id="tab-stochastic" type="button" role="tab" aria-selected="false" aria-controls="stochastic" data-target="stochastic" tabindex="-1"><span>03</span>Stochastic dynamics</button>
           <button class="research-tab" id="tab-piml" type="button" role="tab" aria-selected="false" aria-controls="piml" data-target="piml" tabindex="-1"><span>04</span>PIML</button>
           <button class="research-tab" id="tab-regularization" type="button" role="tab" aria-selected="false" aria-controls="regularization" data-target="regularization" tabindex="-1"><span>05</span>Regularization</button>
           <button class="research-tab" id="tab-computation" type="button" role="tab" aria-selected="false" aria-controls="computation" data-target="computation" tabindex="-1"><span>06</span>Large-scale computing</button>
@@ -93,7 +93,7 @@
               </figure>             
 
               <div class="related-papers">
-                <h4>Representative papers</span></h4>
+                <h4>Representative papers</h4>
                 <ul>
                   <li>Attractive and Repulsive Interactions in the One-Dimensional Swarmalator Model, Physical Review E, 2023.</li>
                   <li>The Emergence of Lines of Hierarchy in Collective Motion of Biological Systems, Physical Biology, 2023.</li>
@@ -103,8 +103,48 @@
             </section>
           </article>
 
-          <article class="research-panel" id="stochastic" role="tabpanel" aria-labelledby="tab-stochastic" tabindex="0">
+          <article class="research-panel" id="crime" role="tabpanel" aria-labelledby="tab-crime" tabindex="0">
             <p class="research-chapter">Research chapter 02</p>
+            <h2>Crime Modeling</h2>
+            <p class="research-lead">Modeling criminal activity—residential burglary in particular—is a challenging multiscale problem. We begin with an interacting-agent system containing three components: the static attractiveness of individual houses, moving criminal agents, and moving police agents whose perception of attractiveness is delayed.</p>
+            <p>By letting the spatial grid size and time step approach zero while preserving the appropriate scale ratios, we derive a continuum limit consisting of Keller-Segel-type PDEs coupled to a delay-like ODE. We study the analytical properties of these models and use simulation to compare policing strategies and the resulting crime-hotspot dynamics.</p>
+            <p>On the computational side, we study how to solve the nonlinear systems that a finite element discretization produces at each time step. We compare a fully decoupled fixed-point iteration, which updates one variable at a time, with a coupled iteration that uses Newton linearization. We prove that both converge at a rate of order &Delta;t and make them robust with Anderson acceleration. The fully decoupled scheme with acceleration is the most efficient.</p>
+
+            <figure class="research-figure research-figure-wide">
+              <img src="empirical_hotspot.jpg" alt="Empirical crime hotspots from data provided by the City of Chicago" width="5402" height="2970" loading="lazy">
+              <figcaption>Empirical crime hotspots from data provided by the City of Chicago.</figcaption>
+            </figure>
+
+            <div class="related-papers">
+              <h4>Representative papers</h4>
+              <ul>
+                <li>Coupled and Fully Decoupled Approaches for a Chemotaxis-Type Model of Urban Crime, arXiv, 2026.</li>
+                <li>Crime Hotspot Dynamics in Residential Burglary Models with Police Response, arXiv, 2026.</li>
+                <li>A Finite Element Framework for Simulating Residential Burglary in Realistic Urban Geometries, M3AS, 2026 (arXiv 2025).</li>
+              </ul>
+            </div>
+
+            <section class="research-subsection">
+              <p class="research-kicker">Model-based learning</p>
+              <h3>Learning Crime Models from Data</h3>
+              <p>Three parameters control where crime hotspots form: the strength of neighborhood effects, the static attractiveness of each location, and a source term for criminal regeneration. All three vary across a city and cannot be measured directly. We recover them from observed trajectories of attractiveness and criminal density with a weak-form learning method that reduces the problem to linear least squares. We prove that the parameters are identifiable under a pointwise rank condition on the observed attractiveness. We also quantify exactly how much information about the neighborhood effects is lost when the static attractiveness is unknown, and how information decays near the city boundary. Because the method is built on finite elements, it learns directly on realistic city geometries with irregular boundaries.</p>
+
+              <figure class="research-figure research-figure-wide">
+                <img src="chicago_recovery.png" alt="True and learned crime-model parameters on the Chicago city geometry, with error maps showing small interior errors and larger errors in a thin layer along the boundary" width="1950" height="1440" loading="lazy">
+                <figcaption>Learning on a complex city geometry. All three parameters are recovered from synthetic data on the irregular Chicago boundary. Errors are small in the interior and concentrate in a thin layer along the boundary, where the theory predicts a loss of information.</figcaption>
+              </figure>
+
+              <div class="related-papers">
+                <h4>Representative papers</h4>
+                <ul>
+                  <li>Model-Based Learning of Urban Crime Dynamics, Part I: Identifiability and Information Loss, arXiv, 2026.</li>
+                </ul>
+              </div>
+            </section>
+          </article>
+
+          <article class="research-panel" id="stochastic" role="tabpanel" aria-labelledby="tab-stochastic" tabindex="0">
+            <p class="research-chapter">Research chapter 03</p>
             <h2>Learning from Dynamical Data with Stochastic Noise</h2>
             <p class="research-lead">Stochasticity is unavoidable in scientific data. It may arise through observation noise, model error, unresolved scales, or incomplete observation. We develop methods that recover a complete picture of stochastic dynamics—including SDE and SPDE models—without assuming in advance that the underlying data-generating system is stochastic.</p>
             <p>Our methods distinguish drift, diffusion, and reaction effects and determine which mechanisms are supported by the observations. The long-term goal is an integrated learning framework that can take time-series data from an unknown dynamical system and determine whether its governing dynamics are deterministic or stochastic, then identify the appropriate structure.</p>
@@ -120,26 +160,6 @@
                 <li>Learning Stochastic Dynamical Systems with Structured Noise, arXiv, 2025.</li>
                 <li>Noise-Aware System Identification for High-Dimensional Stochastic Dynamics, arXiv, 2024.</li>
                 <li>Learning Stochastic Dynamics from Data, ICLR Workshop, 2024.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="research-panel" id="crime" role="tabpanel" aria-labelledby="tab-crime" tabindex="0">
-            <p class="research-chapter">Research chapter 03</p>
-            <h2>Crime Modeling</h2>
-            <p class="research-lead">Modeling criminal activity—residential burglary in particular—is a challenging multiscale problem. We begin with an interacting-agent system containing three components: the static attractiveness of individual houses, moving criminal agents, and moving police agents whose perception of attractiveness is delayed.</p>
-            <p>By letting the spatial grid size and time step approach zero while preserving the appropriate scale ratios, we derive a continuum limit consisting of Keller-Segel-type PDEs coupled to a delay-like ODE. We study the analytical properties of these models and use simulation to compare policing strategies and the resulting crime-hotspot dynamics.</p>
-
-            <figure class="research-figure research-figure-wide">
-              <img src="empirical_hotspot.jpg" alt="Empirical crime hotspots from data provided by the City of Chicago" width="5402" height="2970" loading="lazy">
-              <figcaption>Empirical crime hotspots from data provided by the City of Chicago.</figcaption>
-            </figure>
-
-            <div class="related-papers">
-              <h4>Representative papers</h4>
-              <ul>
-                <li>Crime Hotspot Dynamics in Residential Burglary Models with Police Response, arXiv, 2026.</li>
-                <li>A Finite Element Framework for Simulating Residential Burglary in Realistic Urban Geometries, M3AS, 2026 (arXiv 2025).</li>
               </ul>
             </div>
           </article>
@@ -186,7 +206,7 @@
               <div class="related-papers">
                 <h4>Representative papers</h4>
                 <ul>
-                  <li>Event-Structured Physics-Informed Neural Networks for Differentiable Critical Clearing Boundaries, arXiv, 2026.</li>
+                  <li>Event-Structured Physics-Informed Neural Networks for Differentiable Critical Clearing Boundaries, AAAI, 2027 (arXiv 2026).</li>
                   <li>SEDONA-GesaRaT: A Deep Learning Accelerated Radiative Transfer Program for 3D Supernova Simulations, ApJ, 2026 (arXiv 2025).</li>
                   <li>PINNs-Based Uncertainty Quantification for Transient Stability Analysis, CEEGE, 2026 (arXiv 2023).</li>
                   <li>Using Physics-Informed Neural Networks for Supernova Radiative Transfer Simulation, arXiv, 2022.</li>
@@ -223,7 +243,7 @@
             <p class="research-chapter">Research chapter 06</p>
             <h2>Large-Scale Computational Efficiency</h2>
             <p class="research-lead">We develop efficient numerical algorithms for large-scale computational problems whose dimension, geometry, or stochastic structure makes direct computation impractical.</p>
-            <p>Examples include reservoir simulation with spatially varying permeability and high-dimensional stochastic structure, as well as optimization methods for matrix incoherence. The aim is to preserve the essential mathematics of a problem while making its computation scalable and reliable.</p>
+            <p>Examples include reservoir simulation with spatially varying permeability and high-dimensional stochastic structure, optimization methods for matrix incoherence, and Anderson acceleration for the fixed-point iterations that arise in coupled nonlinear PDE systems. The aim is to preserve the essential mathematics of a problem while making its computation scalable and reliable.</p>
 
             <figure class="research-figure research-figure-wide">
               <img src="stochastic_darcy_sim.png" alt="Three-dimensional heterogeneous permeability realization and its corresponding simulated pressure solution" width="1107" height="436" loading="lazy">
@@ -233,6 +253,7 @@
             <div class="related-papers">
               <h4>Representative papers</h4>
               <ul>
+                <li>Coupled and Fully Decoupled Approaches for a Chemotaxis-Type Model of Urban Crime, arXiv, 2026.</li>
                 <li>Grassmannian Packings: Trust Region Stochastic Tuning for Matrix Incoherence, Allerton Conference, 2022.</li>
                 <li>A Stochastic Mortar Mixed Finite Element Method for Flow in Porous Media with Multiple Rock Types, SISC, 2011.</li>
               </ul>
